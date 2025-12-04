@@ -1,15 +1,32 @@
-[gd_scene load_steps=3 format=3 uid="uid://dvnhlgt8x72h6"]
+[gd_scene load_steps=5 format=3 uid="uid://dvnhlgt8x72h6"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_xwo6f"]
+[ext_resource type="PackedScene" uid="uid://cmshu1ylqlpb6" path="res://Player/character_body_3d.tscn" id="1_6ba58"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_6ba58"]
+[sub_resource type="BoxMesh" id="BoxMesh_6ba58"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lgngo"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="Environment" id="Environment_6ba58"]
+background_mode = 2
 
 [node name="Mundo" type="Node3D"]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
-mesh = SubResource("BoxMesh_xwo6f")
+mesh = SubResource("BoxMesh_6ba58")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
-shape = SubResource("BoxShape3D_6ba58")
+shape = SubResource("BoxShape3D_lgngo")
+
+[node name="CharacterBody3D" parent="StaticBody3D" instance=ExtResource("1_6ba58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8318744, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.7190488, 0.69495964, 0, -0.69495964, 0.7190488, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_6ba58")
