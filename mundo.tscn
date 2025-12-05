@@ -30,3 +30,8 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_6ba58")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(0.859772, -0.51067805, 0, 0.51067805, 0.859772, 0, 0, 0, 1, 5.151065, 0.95115, -0.6902415)
+use_collision = true
+size = Vector3(6.854248, 2.63562, 2.9282227)
