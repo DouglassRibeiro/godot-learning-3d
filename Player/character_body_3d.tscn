@@ -1,18 +1,30 @@
-[gd_scene load_steps=4 format=3 uid="uid://cmshu1ylqlpb6"]
+[gd_scene load_steps=5 format=3 uid="uid://cmshu1ylqlpb6"]
 
 [ext_resource type="Script" uid="uid://dv88hft207vi3" path="res://Player/character_body_3d.gd" id="1_g2je3"]
 [ext_resource type="PackedScene" uid="uid://c11sufcwybr7w" path="res://Models/Golem.glb" id="2_kpmja"]
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_kpmja"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwpo4"]
 
 [node name="CharacterBody3D" type="CharacterBody3D"]
 script = ExtResource("1_g2je3")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.9553918, 0.29534122, 0, -0.29534122, 0.9553918, 0, 0.9979527, 1.8105477)
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.651, -2.5369377)
+shape = SubResource("SeparationRayShape3D_kpmja")
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 0.9553918, 0.29534122, 0, -0.29534122, 0.9553918, 0.08385515, 0, 4.394071)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_iwpo4")
 
-[node name="Golem2" parent="." instance=ExtResource("2_kpmja")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -0.9233957, 0)
+[node name="Golem" parent="." instance=ExtResource("2_kpmja")]
+transform = Transform3D(-1, 0, 2.6226832e-07, 0, 1, 0, -2.6226832e-07, 0, -1, 0, -0.9233957, 0)
+
+[node name="Golem" parent="Golem" index="0"]
+visibility_range_fade_mode = 1
+
+[editable path="Golem"]

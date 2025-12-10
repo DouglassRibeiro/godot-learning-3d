@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-
+var push_force = 0.3
 const SPEED = 5.0
 const MOUSE_SENSITIVITY = 0.003
 const JUMP_VELOCITY = 4.5
@@ -29,6 +29,12 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		if collision.get_collider() is RigidBody3D:
+			collision.get_collider().apply_central_impulse(-collision.get_normal() * push_force)
+	
 func _unhandled_input(event):
 	# Se apertar ESC, solta o mouse
 	if event.is_action_pressed("ui_cancel"):
@@ -41,5 +47,5 @@ func _unhandled_input(event):
 	# Só move a câmera se o mouse estiver PRESO (Capturado)
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
-		$Camera3D.rotate_x(-event.relative.y * MOUSE_SENSITIVITY)
-		$Camera3D.rotation.x = clamp($Camera3D.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+		$SpringArm3D.rotate_x(-event.relative.y * MOUSE_SENSITIVITY)
+		$SpringArm3D.rotation.x = clamp($SpringArm3D.rotation.x, deg_to_rad(-90), deg_to_rad(90))

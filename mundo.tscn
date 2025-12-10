@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dvnhlgt8x72h6"]
+[gd_scene load_steps=7 format=3 uid="uid://dvnhlgt8x72h6"]
 
 [ext_resource type="PackedScene" uid="uid://cmshu1ylqlpb6" path="res://Player/character_body_3d.tscn" id="1_6ba58"]
 
@@ -9,7 +9,13 @@ size = Vector3(20, 1, 20)
 size = Vector3(20, 1, 20)
 
 [sub_resource type="Environment" id="Environment_6ba58"]
-background_mode = 2
+ambient_light_source = 2
+ambient_light_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+ambient_light_energy = 12.41
+
+[sub_resource type="BoxMesh" id="BoxMesh_lgngo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fw4w5"]
 
 [node name="Mundo" type="Node3D"]
 
@@ -23,6 +29,7 @@ shape = SubResource("BoxShape3D_lgngo")
 
 [node name="CharacterBody3D" parent="StaticBody3D" instance=ExtResource("1_6ba58")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8318744, 0)
+slide_on_ceiling = false
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7190488, 0.69495964, 0, -0.69495964, 0.7190488, 0, 0, 0)
@@ -35,3 +42,12 @@ environment = SubResource("Environment_6ba58")
 transform = Transform3D(0.859772, -0.51067805, 0, 0.51067805, 0.859772, 0, 0, 0, 1, 5.151065, 0.95115, -0.6902415)
 use_collision = true
 size = Vector3(6.854248, 2.63562, 2.9282227)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00610435, 2.1084323, -3.294076)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = SubResource("BoxMesh_lgngo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("BoxShape3D_fw4w5")
